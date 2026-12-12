@@ -91,6 +91,7 @@ h2{font-size:clamp(2.3rem,min(5.6vw,10vh),6.2rem)}
 .tb>div.h{font-weight:700;color:var(--fg)}
 .tb>div.q{font-family:var(--display);font-size:clamp(1.05rem,1.5vw,1.5rem);color:var(--fg)}
 .tb .line{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--line);transform-origin:0 50%}
+.fin .gauge{display:flex;flex-direction:column;gap:clamp(12px,2vh,20px)}.fin .g>span{display:flex;justify-content:space-between;font-weight:600;font-size:clamp(.85rem,1.1vw,1.05rem);margin-bottom:6px}.fin .g>span em{font:normal 400 .85em var(--body);color:var(--mut)}.fin .g>i{display:block;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.fin .g>i b{display:block;height:100%;width:100%;transform-origin:0 50%;border-radius:99px;background:linear-gradient(90deg,#9be3b8,#8fd3ff)}.fin .note{font-size:.78rem;color:var(--mut);margin-top:4px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{padding:.5em 1em;border:1.5px solid var(--line);border-radius:99px;font-weight:600;font-size:clamp(.78rem,1vw,.95rem);transition:background .35s,color .35s}.chips span:hover{background:var(--acc);color:var(--bg)}.fin .big{font-size:clamp(2.6rem,min(6.6vw,12vh),7.6rem);max-width:13ch}.thx{display:flex;align-items:center;gap:14px;font:400 clamp(1.3rem,2.2vw,2.2rem) var(--display)}.orb{position:relative;width:16px;height:16px;border-radius:50%;background:var(--acc);flex:none}.orb::before,.orb::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);animation:ring 2.6s infinite cubic-bezier(.16,1,.3,1)}.orb::after{animation-delay:1.3s}@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.2);opacity:0}}
 /* ui */
 #ui{position:fixed;inset:0;z-index:50;pointer-events:none;color:var(--uifg,#fff);transition:color .8s}
 #bar{position:absolute;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(.08)}
@@ -209,12 +210,25 @@ h2{font-size:clamp(2.3rem,min(5.6vw,10vh),6.2rem)}
 <p data-in>Les travaux présentés montrent que la mémoire est un processus reconstructif et plastique. Le rappel peut rendre une trace temporairement malléable, et la reconsolidation ouvre des pistes pour atténuer certaines émotions associées à un souvenir. Pourtant, cette plasticité reste limitée et imprécise.</p>
 <p data-in>Les rêves, eux, reprennent des fragments de la vie récente et ancienne. Leur rôle dans la consolidation est plausible mais non démontré de façon définitive, et leur contenu ne peut pas être commandé. Les technologies de stimulation et d’imagerie progressent, mais leurs promesses doivent être évaluées avec prudence.</p>
 <p data-in>Il faut distinguer cinq niveaux : <b>influencer</b>, <b>moduler</b>, <b>rappeler</b>, <b>reconsolider</b> et <b>contrôler</b>. Les trois premiers sont documentés à des degrés variables ; les deux derniers restent, en l’état, hors de portée. Une réponse scientifique honnête est donc nuancée : on peut agir sur les souvenirs et, dans une certaine mesure, sur les rêves, sans en avoir la maîtrise complète.</p></div></div></div></section>
+<section class="slide fin t-night" data-label="Pour conclure"><div class="inner"><div class="split" style="align-items:center">
+<div class="col"><span class="tag" data-in>Pour conclure</span><h2 class="big" data-split>Le cerveau se laisse guider, pas programmer.</h2>
+<div class="txt" data-in><p>Comprendre comment le cerveau fabrique la mémoire et les rêves, c’est apprendre à les regarder avec justesse : ni magie, ni machine. Nos souvenirs se reconstruisent, nos rêves se racontent, et la science avance en gardant ses nuances.</p></div>
+<div class="chips" data-in><span>Bien dormir soutient l’apprentissage</span><span>Un souvenir se reconstruit</span><span>Un rêve se raconte, il ne se démontre pas</span></div>
+<div class="thx" data-in><span class="orb"></span>Merci de votre attention.</div></div>
+<div class="card gauge" data-in data-tilt><h3>Jusqu’où peut-on agir ?</h3>
+<div class="g"><span>Influencer <em>possible</em></span><i><b data-fill="0.88"></b></i></div>
+<div class="g"><span>Moduler <em>en partie</em></span><i><b data-fill="0.7"></b></i></div>
+<div class="g"><span>Rappeler <em>reconstruit</em></span><i><b data-fill="0.58"></b></i></div>
+<div class="g"><span>Reconsolider <em>limité</em></span><i><b data-fill="0.28"></b></i></div>
+<div class="g"><span>Contrôler <em>hors de portée</em></span><i><b data-fill="0.07"></b></i></div>
+<p class="note">Illustration qualitative, pas des mesures.</p></div>
+</div></div></section>
 </main>
 
 <div id="grain"></div>
 <div id="ui"><div id="bar"></div><nav id="dots" aria-label="Diapositives"></nav>
 <div id="hint">Défile, utilise les flèches ou clique ›</div>
-<div class="ui-foot"><span class="count" id="count">01 / 12</span>
+<div class="ui-foot"><span class="count" id="count">01 / 13</span>
 <div class="ctrls"><button class="btn" id="prev" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn" id="next" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
@@ -258,12 +272,13 @@ function stopField(){running=false;cancelAnimationFrame(raf)}
 addEventListener('resize',()=>{if(running)build()});
 /* choreography */
 function prep(s){gsap.set($$('.c',s),{yPercent:125,rotate:8});gsap.set($$('[data-in]',s),{opacity:0,y:60,rotationX:-14});
- gsap.set($$('[data-line]',s),{scaleX:0});gsap.set($$('[data-pop]',s),{scale:0});gsap.set($$('[data-ring]',s),{strokeDashoffset:19})}
+ gsap.set($$('[data-line]',s),{scaleX:0});gsap.set($$('[data-pop]',s),{scale:0});gsap.set($$('[data-ring]',s),{strokeDashoffset:19});gsap.set($$('[data-fill]',s),{scaleX:0})}
 function enter(s,i){const tl=gsap.timeline({defaults:{ease:'power4.out'}});
  tl.to($$('.c',s),{yPercent:0,rotate:0,duration:1.25,stagger:{each:.03,from:'start'}},0)
   .to($$('[data-in]',s),{opacity:1,y:0,rotationX:0,transformPerspective:900,transformOrigin:'50% 100%',duration:1.3,stagger:.1},.25)
   .to($$('[data-line]',s),{scaleX:1,duration:1.5,ease:'expo.out',stagger:.12},.3)
   .to($$('[data-ring]',s),{strokeDashoffset:0,duration:1.8,ease:'power3.inOut'},.6);
+ $$('[data-fill]',s).forEach((el,n)=>tl.to(el,{scaleX:+el.dataset.fill,duration:1.8,ease:'power3.inOut'},.9+n*.15));
  const pops=$$('[data-pop]',s);if(pops.length)tl.to(pops,{scale:1,duration:1,ease:'back.out(2.2)',stagger:.16},.9);
  if(i===0)startField()}
 function go(n){if(busy||n===cur||n<0||n>=N)return;busy=true;
