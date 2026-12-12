@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le cerveau peut-il contrôler nos souvenirs et nos rêves ?</title>
+<meta name="claude:search" content="Présentation cinématique plein écran en français sur le cerveau, la mémoire, le sommeil et les rêves. On navigue diapositive par diapositive avec transitions animées, titres lettre par lettre, schémas animés et un champ de neurones interactif. Ressemble à un deck de keynote interactif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#0a1226;--green:#1e3d2f;--ink:#0f1d17;--cream:#efeadf;--chalk:#f7f6f2;--mint:#9be3b8;--sky:#8fd3ff;
+--display:"DM Serif Display",Georgia,serif;--body:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--night);font-family:var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#stage{position:fixed;inset:0;perspective:1600px;background:var(--night);overflow:hidden}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;background:var(--bg);color:var(--fg)}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 55% at 88% 6%,var(--glow),transparent 62%),radial-gradient(45% 45% at 4% 100%,var(--glow2),transparent 65%)}
+.t-night{--bg:var(--night);--fg:#f1f3f7;--mut:rgba(241,243,247,.74);--line:rgba(241,243,247,.25);--glow:rgba(143,211,255,.28);--glow2:rgba(183,123,255,.22);--panel:rgba(255,255,255,.07);--acc:var(--sky)}
+.t-green{--bg:var(--green);--fg:#f3f1ea;--mut:rgba(243,241,234,.78);--line:rgba(243,241,234,.28);--glow:rgba(155,227,184,.22);--glow2:rgba(0,0,0,.35);--panel:rgba(255,255,255,.08);--acc:var(--mint)}
+.t-ink{--bg:var(--ink);--fg:#f3f1ea;--mut:rgba(243,241,234,.72);--line:rgba(243,241,234,.22);--glow:rgba(63,138,102,.5);--glow2:rgba(143,211,255,.12);--panel:rgba(255,255,255,.07);--acc:var(--mint)}
+.t-cream{--bg:var(--cream);--fg:#14231b;--mut:rgba(20,35,27,.72);--line:rgba(20,35,27,.25);--glow:rgba(47,107,79,.18);--glow2:rgba(255,194,26,.18);--panel:rgba(255,255,255,.6);--acc:#2f6b4f}
+.t-chalk{--bg:var(--chalk);--fg:#14231b;--mut:rgba(20,35,27,.72);--line:rgba(20,35,27,.2);--glow:rgba(47,107,79,.14);--glow2:rgba(143,211,255,.2);--panel:rgba(47,107,79,.08);--acc:#2f6b4f}
+.inner{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3vh,36px);padding:clamp(28px,6vh,80px) clamp(22px,7vw,130px) clamp(84px,12vh,130px);overflow-y:auto;overflow-x:hidden}
+#grain{position:fixed;inset:-50%;z-index:60;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.02em;line-height:.98}
+h2{font-size:clamp(2.3rem,min(5.6vw,10vh),6.2rem)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em .02em .14em;margin:-.1em -.02em -.14em}
+.c{display:inline-block;will-change:transform;transform-origin:0 100%}
+.tag{display:inline-flex;align-items:center;gap:.65em;align-self:flex-start;padding:.5em 1.05em;border:1.5px solid var(--line);border-radius:99px;font-weight:600;font-size:clamp(.78rem,1vw,.95rem);backdrop-filter:blur(10px);background:rgba(255,255,255,.06)}
+.tag::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--acc)}
+.txt{font-size:clamp(.88rem,1.12vw,1.08rem);line-height:1.55;color:var(--mut);max-width:62ch}
+.txt p+p{margin-top:.8em}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,72px);align-items:center}
+.col{display:flex;flex-direction:column;gap:clamp(12px,2vh,22px)}
+.card{position:relative;border-radius:clamp(16px,1.8vw,28px);padding:clamp(16px,1.9vw,30px);overflow:hidden;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(14px)}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.25),transparent 60%)}
+.card:hover::after{opacity:1}
+.card h3{font-size:clamp(1.2rem,1.8vw,1.9rem);margin-bottom:.35em}
+.card p{font-size:clamp(.85rem,1.05vw,1.02rem);line-height:1.45;color:var(--mut)}
+.sub{font-family:var(--body);font-weight:700;font-size:clamp(.92rem,1.15vw,1.1rem);letter-spacing:0;margin-bottom:.25em;color:var(--fg)}
+/* hero */
+#field{position:absolute;inset:0;width:100%;height:100%}
+.s1 .inner{justify-content:flex-end;pointer-events:none}
+.s1 h1{font-size:clamp(2.6rem,min(7.6vw,13vh),8.4rem);max-width:12ch;line-height:.95}
+.s1 p{font-size:clamp(1rem,1.5vw,1.45rem);line-height:1.45;max-width:26ch;color:var(--mut)}
+/* art */
+.ph{position:relative;min-height:clamp(240px,52vh,520px);border-radius:clamp(18px,2vw,32px);overflow:hidden;background:#0a1226;border:1px solid var(--line)}
+.ph i{position:absolute;inset:-20%;animation:drift 14s ease-in-out infinite alternate}
+.ph.a i{background:radial-gradient(circle at 35% 45%,#9fe6d7bb,transparent 30%),radial-gradient(circle at 70% 30%,#e9eef0aa,transparent 24%),radial-gradient(circle at 30% 80%,#8aa4b0,transparent 40%)}
+.ph.b i{background:radial-gradient(circle at 30% 40%,#6fd3ff66,transparent 35%),radial-gradient(circle at 70% 60%,#b77bff77,transparent 40%),radial-gradient(circle at 55% 20%,#ffb86b55,transparent 30%)}
+.ph::after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 50% 50%,transparent 0 22px,#ffffff12 23px 24px);animation:pulse 6s ease-in-out infinite}
+@keyframes drift{to{transform:translate(6%,-5%) scale(1.15) rotate(6deg)}}
+@keyframes pulse{50%{opacity:.25;transform:scale(1.08)}}
+.bars{position:absolute;left:8%;right:8%;bottom:10%;height:40%;display:flex;align-items:flex-end;gap:6px;z-index:2}
+.bars i{position:static;inset:auto;flex:1;height:20%;border-radius:99px;background:var(--acc);opacity:.8;animation:bar 1.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.13s)}
+@keyframes bar{50%{height:95%}}
+/* wheel */
+.wheelbox{position:relative;height:clamp(300px,52vh,440px)}
+.wheelbox svg{position:absolute;left:50%;top:50%;width:min(190px,36vw);transform:translate(-50%,-50%) rotate(-90deg);fill:none}
+.wheelbox circle{stroke-width:15}
+.wl{position:absolute;width:clamp(110px,14vw,170px);font-size:clamp(.72rem,.9vw,.9rem);line-height:1.35;text-align:center;color:var(--mut)}
+.wl b{display:block;font:400 clamp(.9rem,1.15vw,1.2rem) var(--display);color:var(--fg);margin-bottom:.15em}
+/* steps rows */
+.rows{display:flex;flex-direction:column}
+.row{position:relative;padding:clamp(9px,1.6vh,16px) 0;font-size:clamp(.85rem,1.08vw,1.05rem);line-height:1.45;color:var(--mut)}
+.row .line{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--line);transform-origin:0 50%}
+.row b{color:var(--fg)}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(10px,3vh,34px);height:clamp(230px,36vh,300px)}
+.tl .ln{position:absolute;left:6%;right:6%;top:50%;height:1.5px;background:var(--line);transform-origin:0 50%}
+.tl div{position:relative}
+.tl em{position:absolute;left:50%;top:50%;width:clamp(30px,3vw,42px);height:clamp(30px,3vw,42px);margin:calc(clamp(30px,3vw,42px)/-2) 0 0 calc(clamp(30px,3vw,42px)/-2);border-radius:50%;background:var(--acc);color:var(--bg);font:normal 700 .95rem var(--body);display:grid;place-items:center}
+.tl p{position:absolute;left:4%;right:4%;text-align:center;font-size:clamp(.74rem,.95vw,.95rem);line-height:1.4;color:var(--mut)}
+.tl p b{display:block;font:400 clamp(1rem,1.5vw,1.5rem) var(--display);color:var(--fg);margin-bottom:.2em}
+.tl .t p{top:0}.tl .bt p{bottom:0}
+/* flow */
+.flow{display:flex;align-items:center;gap:clamp(10px,1.6vw,26px)}
+.fl{display:flex;flex-direction:column;gap:10px}
+.fl span{padding:.7em 1em;border:1.5px solid var(--line);border-radius:14px;font-weight:600;font-size:clamp(.78rem,1vw,1rem);background:var(--panel)}
+.arr{width:clamp(20px,3vw,50px);height:2px;background:var(--line);transform-origin:0 50%}
+.fc{background:var(--acc);color:var(--bg);padding:1em 1.3em;border-radius:18px;font:400 clamp(1.1rem,1.7vw,1.7rem) var(--display);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 12px rgba(47,107,79,.2)}}
+.fr{padding:.8em 1em;border:1.5px solid var(--line);border-radius:14px;font-size:clamp(.78rem,1vw,1rem);font-weight:600}
+/* table */
+.tb{display:grid;grid-template-columns:.7fr 1.1fr 1.1fr;gap:0 clamp(12px,2vw,32px)}
+.tb>div{position:relative;padding:clamp(10px,1.8vh,18px) 0;font-size:clamp(.82rem,1.05vw,1.05rem);line-height:1.4;color:var(--mut)}
+.tb>div.h{font-weight:700;color:var(--fg)}
+.tb>div.q{font-family:var(--display);font-size:clamp(1.05rem,1.5vw,1.5rem);color:var(--fg)}
+.tb .line{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--line);transform-origin:0 50%}
+/* ui */
+#ui{position:fixed;inset:0;z-index:50;pointer-events:none;color:var(--uifg,#fff);transition:color .8s}
+#bar{position:absolute;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:var(--mint);transform-origin:0 50%;transform:scaleX(.08)}
+.ui-foot{position:absolute;left:clamp(22px,6vw,120px);right:clamp(22px,6vw,120px);bottom:calc(clamp(18px,3.4vh,40px) + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:16px;font-weight:600;font-size:clamp(.85rem,1.05vw,1rem)}
+.ui-foot>*{pointer-events:auto}
+.count{font-family:var(--display);font-size:1.2rem;display:inline-block;overflow:hidden;height:1.3em;line-height:1.3}
+.ctrls{display:flex;gap:10px}
+.btn{width:52px;height:52px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;backdrop-filter:blur(8px);transition:background .3s,color .3s}
+.btn:hover{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#dots{position:absolute;right:clamp(10px,1.8vw,30px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:clamp(7px,1.6vh,12px);pointer-events:auto}
+#dots button{position:relative;width:12px;height:12px;border-radius:50%;border:1.5px solid currentColor;transition:transform .4s,background .4s}
+#dots button.on{background:var(--mint);border-color:var(--mint);transform:scale(1.35)}
+#dots button span{position:absolute;right:24px;top:50%;transform:translate(8px,-50%);white-space:nowrap;font-size:.78rem;font-weight:600;opacity:0;transition:.3s;padding:.3em .7em;border-radius:99px;background:var(--ink);color:#f3f1ea}
+#dots button:hover span,#dots button:focus-visible span{opacity:1;transform:translate(0,-50%)}
+#hint{position:absolute;left:50%;bottom:clamp(76px,11vh,120px);transform:translateX(-50%);font-size:.85rem;font-weight:600;padding:.6em 1.2em;border-radius:99px;background:rgba(10,18,38,.6);color:#f3f1ea;backdrop-filter:blur(12px);white-space:nowrap}
+@media(max-width:860px){.split{grid-template-columns:1fr}#dots{display:none}.wheelbox{height:auto;display:flex;flex-direction:column;gap:12px;align-items:center}.wheelbox svg{position:static;transform:rotate(-90deg);margin:10px 0}.wl{position:static!important;width:100%;max-width:340px}.flow{flex-wrap:wrap}.tb{grid-template-columns:1fr}.tb .line{display:block}.tl{height:auto;grid-template-columns:1fr;gap:18px}.tl .ln{display:none}.tl div{height:auto}.tl em,.tl p{position:static;margin:0 0 6px}.tl p{text-align:left}.s1 .inner{justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){#grain{animation:none}}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<section class="slide s1 t-night" data-label="Accueil"><canvas id="field"></canvas>
+<div class="inner"><h1 data-split>Le cerveau peut-il contrôler nos souvenirs et nos rêves ?</h1>
+<p data-in>Un voyage scientifique au cœur de l’organe qui pense, apprend, se souvient, imagine et rêve.</p></div></section>
+
+<section class="slide t-ink" data-label="Introduction"><div class="inner"><div class="split" style="align-items:start">
+<div class="col"><span class="tag" data-in>Introduction</span><h2 data-split>Un organe qui construit notre expérience du monde</h2>
+<div class="txt" data-in><p>Le cerveau humain est l’organe central du système nerveux. Il reçoit les signaux du corps et du monde, les interprète, anticipe les événements et coordonne les actions. Il est aussi le support de la mémoire, du sommeil et des rêves.</p></div></div>
+<div class="col txt" style="gap:14px">
+<div class="card" data-in data-tilt><div class="sub">Le cerveau comme organe</div><p>Chez l’humain, le cerveau pèse environ 1,4 kg. Il est constitué de tissus très organisés : une substance grise riche en corps cellulaires et une substance blanche formée de faisceaux d’axones qui relient les régions entre elles. Il consomme une part disproportionnée de l’énergie du corps au repos.</p></div>
+<div class="card" data-in data-tilt><div class="sub">Les neurones et leurs connexions</div><p>L’unité fonctionnelle la plus étudiée est le neurone. Il reçoit des signaux par ses dendrites, les intègre et transmet un message par son axone. Les neurones communiquent aux synapses, où des molécules messagères modulent l’efficacité de la transmission. Ce sont les changements durables de ces connexions qui sous-tendent une grande partie de l’apprentissage.</p></div>
+<div class="card" data-in data-tilt><div class="sub">Des régions spécialisées</div><p>Le cortex cérébral traite la perception, le langage et le raisonnement. L’hippocampe est nécessaire à la formation des souvenirs d’événements. L’amygdale participe à la valeur émotionnelle des expériences, et le cortex préfrontal soutient l’attention et la planification. Ces régions travaillent en réseau.</p></div>
+<div class="card" data-in data-tilt><div class="sub">La problématique</div><p>Si la mémoire et les rêves reposent sur des processus biologiques, peut-on les contrôler ? Ce projet examine ce que la science dit du fonctionnement de la mémoire, du sommeil et des rêves, et distingue ce qui peut être influencé, modulé, rappelé ou réorganisé de ce qui ne peut pas être contrôlé.</p></div>
+</div></div></div></section>
+
+<section class="slide t-green" data-label="L’organe"><div class="inner"><div class="split">
+<div class="col"><span class="tag" data-in>01 · L’organe</span><h2 data-split>Le cerveau organise notre monde intérieur</h2>
+<div class="txt" data-in><p>Il reçoit, compare, anticipe et coordonne. Son activité dépend à la fois des neurones, du contexte, du corps et de l’environnement.</p><p>Chez l’humain, le cerveau concentre des dizaines de milliards de neurones reliés par un nombre bien plus grand de synapses. Cette organisation très dense explique sa capacité d’adaptation, mais aussi sa grande sensibilité aux lésions, aux maladies et au manque de sommeil.</p></div></div>
+<div class="ph a" data-in><i></i></div></div></div></section>
+
+<section class="slide t-cream" data-label="Les réseaux"><div class="inner"><div class="split">
+<div class="col"><span class="tag" data-in>02 · Les réseaux</span><h2 data-split>Plusieurs régions, une mémoire distribuée</h2>
+<div class="txt" data-in><p>Un souvenir autobiographique associe perception, contexte, émotion et interprétation. Aucune région ne travaille seule.</p><p>Le rappel d’un événement réactive des réseaux répartis : les zones sensorielles recrutent les images et les sons, l’hippocampe relie ces éléments entre eux, et le cortex préfrontal organise la tâche. Cette architecture explique pourquoi une lésion localisée peut altérer des aspects précis de la mémoire sans effacer l’ensemble des souvenirs.</p></div></div>
+<div class="wheelbox">
+<svg viewBox="0 0 100 100" data-in><circle cx="50" cy="50" r="40" pathLength="100" stroke="#2f6b4f" stroke-dasharray="19 81" data-ring="19"/><circle cx="50" cy="50" r="40" pathLength="100" stroke="#3f8a66" stroke-dasharray="19 81" transform="rotate(72 50 50)"/><circle cx="50" cy="50" r="40" pathLength="100" stroke="#1e3d2f" stroke-dasharray="19 81" transform="rotate(144 50 50)"/><circle cx="50" cy="50" r="40" pathLength="100" stroke="#2c5e47" stroke-dasharray="19 81" transform="rotate(216 50 50)"/><circle cx="50" cy="50" r="40" pathLength="100" stroke="#4f9a78" stroke-dasharray="19 81" transform="rotate(288 50 50)"/></svg>
+<div class="wl" data-in style="left:50%;top:0;margin-left:-4%"><b>Cortex cérébral</b>Perception, langage et raisonnement</div>
+<div class="wl" data-in style="right:0;top:26%"><b>Cortex préfrontal</b>Attention, inhibition et objectifs</div>
+<div class="wl" data-in style="right:6%;bottom:0"><b>Hippocampe</b>Formation et consolidation des souvenirs d’événements</div>
+<div class="wl" data-in style="left:6%;bottom:2%"><b>Amygdale</b>Importance émotionnelle des souvenirs</div>
+<div class="wl" data-in style="left:-2%;top:22%"><b>Thalamus et tronc cérébral</b>Filtrage, éveil et transitions de conscience</div>
+</div></div></div></section>
+
+<section class="slide t-chalk" data-label="Le rappel"><div class="inner">
+<span class="tag" data-in>03 · Le rappel</span><h2 data-split style="max-width:20ch">Un souvenir n’est pas une vidéo enregistrée</h2>
+<div class="txt" data-in style="max-width:90ch"><p>Au moment du rappel, le cerveau reconstruit une expérience à partir de traces neuronales et d’indices disponibles. Ce souvenir peut rester globalement fidèle tout en changeant dans ses détails. Cette reconstruction est utile, car elle permet de généraliser, mais elle rend aussi possibles les erreurs et les faux souvenirs.</p></div>
+<div class="split" style="gap:14px;align-items:stretch">
+<div class="card" data-in data-tilt><h3>Mémoire de travail</h3><p>Maintenir temporairement une information utile à une tâche.</p></div>
+<div class="card" data-in data-tilt><h3>Mémoire épisodique</h3><p>Se rappeler des événements vécus, avec leur contexte.</p></div>
+<div class="card" data-in data-tilt><h3>Mémoire sémantique</h3><p>Conserver des connaissances générales, indépendantes d’un épisode précis.</p></div>
+<div class="card" data-in data-tilt><h3>Mémoire procédurale</h3><p>Accomplir des gestes appris, comme faire du vélo.</p></div></div></div></section>
+
+<section class="slide t-green" data-label="Apprendre"><div class="inner"><div class="split">
+<div class="ph a" data-in><i></i></div>
+<div class="col"><span class="tag" data-in>04 · Apprendre</span><h2 data-split>Une trace devient durable par étapes</h2>
+<div class="txt" data-in><p>La consolidation stabilise les changements produits dans les réseaux neuronaux. Le sommeil peut favoriser cette réorganisation, sans garantir que tout sera retenu. Le modèle de consolidation systémique suggère qu’un dialogue progressif s’établit entre l’hippocampe et le cortex : le souvenir dépend moins de l’hippocampe à mesure qu’il s’intègre aux réseaux corticaux, un processus qui peut durer des semaines, voire des années.</p></div>
+<div class="rows">
+<div class="row" data-in><span class="line" data-line></span>1. <b>Apprendre :</b> l’information entre dans des réseaux encore fragiles.</div>
+<div class="row" data-in><span class="line" data-line></span>2. <b>Renforcer :</b> certaines connexions synaptiques s’intensifient.</div>
+<div class="row" data-in><span class="line" data-line></span>3. <b>Réactiver :</b> des motifs liés à l’apprentissage peuvent revenir pendant le sommeil.</div>
+<div class="row" data-in><span class="line" data-line></span>4. <b>Intégrer :</b> les connaissances rejoignent des réseaux corticaux déjà existants.</div></div></div></div></div></section>
+
+<section class="slide t-cream" data-label="Sommeil"><div class="inner">
+<span class="tag" data-in>05 · Sommeil</span><h2 data-split>Le sommeil est un état actif</h2>
+<div class="txt" data-in style="max-width:90ch"><p>Une nuit alterne plusieurs états. Leur activité cérébrale, leurs oscillations et leur contribution à la mémoire ne sont pas identiques. Le sommeil lent profond est associé à des oscillations lentes et à des fuseaux, et les travaux actuels relient ces rythmes à la consolidation, sans que la relation causale complète soit établie.</p></div>
+<div class="tl"><span class="ln" data-line></span>
+<div class="t"><p data-in><b>Éveil</b>Le cerveau reste orienté vers le monde extérieur.</p><em data-pop>1</em></div>
+<div class="bt"><p data-in><b>Sommeil non paradoxal</b>L’activité devient progressivement plus lente et synchronisée.</p><em data-pop>2</em></div>
+<div class="t"><p data-in><b>Sommeil paradoxal</b>Les mouvements rapides des yeux accompagnent une activité mentale intense.</p><em data-pop>3</em></div>
+<div class="bt"><p data-in><b>Alternance</b>Les états se succèdent au cours de la nuit.</p><em data-pop>4</em></div></div></div></section>
+
+<section class="slide t-night" data-label="Rêver"><div class="inner" style="justify-content:flex-end;align-items:flex-end;text-align:right">
+<div class="ph b" style="position:absolute;inset:0;border:0;border-radius:0;min-height:0"><i></i>
+<div class="bars" style="left:4%;right:50%"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i></div></div>
+<h2 data-split style="position:relative;max-width:12ch;font-size:clamp(2.6rem,min(7vw,12vh),7.5rem)">Rêver, c’est fabriquer une réalité</h2>
+<p class="txt" data-in style="position:relative;max-width:36ch;font-size:clamp(1rem,1.5vw,1.45rem);color:var(--fg)">Le cerveau produit une expérience faite d’images, de sensations, d’émotions et de dialogues, sans entrée sensorielle directe.</p></div></section>
+
+<section class="slide t-chalk" data-label="L’étrange"><div class="inner"><div class="split">
+<div class="col"><span class="tag" data-in>06 · L’étrange</span><h2 data-split>Pourquoi les rêves paraissent-ils étranges ?</h2>
+<div class="txt" data-in><p>Le rêve combine des fragments récents, des souvenirs anciens, des préoccupations actuelles et des associations imaginaires. Les images et les émotions peuvent rester très actives, tandis que la vérification logique fonctionne autrement qu’à l’éveil.</p><p style="font-size:.85em">Une interprétation personnelle peut avoir du sens, mais elle ne constitue pas une preuve biologique.</p></div></div>
+<div class="col"><div class="flow">
+<div class="fl" data-in><span>Fragments récents</span><span>Souvenirs anciens</span><span>Préoccupations actuelles</span><span>Associations imaginaires</span></div>
+<span class="arr" data-line></span><div class="fc" data-pop>Scénario onirique</div><span class="arr" data-line></span>
+<div class="fr" data-in>Contrôle critique variable</div></div>
+<div class="fr" data-in style="align-self:flex-start">Cohérent sur le moment, étrange au réveil</div></div></div></div></section>
+
+<section class="slide t-cream" data-label="L’hypothèse"><div class="inner">
+<span class="tag" data-in>07 · L’hypothèse</span><h2 data-split style="max-width:18ch">Rêves et souvenirs : un lien réel, mais nuancé</h2>
+<div class="txt" data-in style="max-width:92ch"><p>Le cerveau endormi pourrait réactiver certaines traces, les mélanger à des données anciennes et les intégrer dans des réseaux plus larges. Mais rêver d’un sujet ne prouve ni qu’il a été fidèlement mémorisé, ni qu’il sera durablement consolidé. Les données disponibles restent en partie corrélatives : elles décrivent des associations entre activité nocturne, rappel et apprentissage, sans permettre de conclure à un mécanisme unique.</p></div>
+<div class="tb" data-in>
+<div class="h">Question</div><div class="h">Ce que les travaux suggèrent</div><div class="h">Ce qu’ils ne permettent pas d’affirmer</div>
+<div class="q"><span class="line" data-line></span>Contenu du rêve</div><div><span class="line" data-line></span>Des traces récentes peuvent l’influencer.</div><div><span class="line" data-line></span>Chaque rêve reproduit une scène vécue.</div>
+<div class="q"><span class="line" data-line></span>Consolidation</div><div><span class="line" data-line></span>La réactivation pourrait participer à la réorganisation.</div><div><span class="line" data-line></span>Rêver garantit de retenir l’information.</div>
+<div class="q"><span class="line" data-line></span>Récit au réveil</div><div><span class="line" data-line></span>Il donne accès à une expérience partiellement rapportée.</div><div><span class="line" data-line></span>Il constitue un enregistrement complet du rêve.</div></div></div></section>
+
+<section class="slide t-green" data-label="La réponse"><div class="inner"><div class="split">
+<div class="col"><span class="tag" data-in>08 · La réponse</span><h2 data-split>Contrôler un souvenir ? Partiellement, jamais totalement.</h2>
+<div class="txt" data-in><p>Le rappel peut rendre une trace temporairement malléable avant sa restabilisation : c’est la reconsolidation.</p><p>Cette plasticité potentielle peut atténuer une émotion ou intégrer une information nouvelle. Elle rend aussi la mémoire vulnérable aux suggestions et aux fausses informations.</p></div></div>
+<div class="ph a" data-in><i></i></div></div></div></section>
+
+<section class="slide t-ink" data-label="Conclusion"><div class="inner"><div class="split" style="grid-template-columns:.9fr 1.3fr;align-items:start">
+<div class="col"><span class="tag" data-in>Conclusion</span><h2 data-split>Peut-on contrôler nos souvenirs et nos rêves ?</h2>
+<div class="txt" data-in style="color:var(--fg)"><p><b>Partiellement, pas totalement.</b> Le cerveau peut être influencé, mais il ne se laisse pas programmer à volonté.</p></div></div>
+<div class="col txt">
+<p data-in>Les travaux présentés montrent que la mémoire est un processus reconstructif et plastique. Le rappel peut rendre une trace temporairement malléable, et la reconsolidation ouvre des pistes pour atténuer certaines émotions associées à un souvenir. Pourtant, cette plasticité reste limitée et imprécise.</p>
+<p data-in>Les rêves, eux, reprennent des fragments de la vie récente et ancienne. Leur rôle dans la consolidation est plausible mais non démontré de façon définitive, et leur contenu ne peut pas être commandé. Les technologies de stimulation et d’imagerie progressent, mais leurs promesses doivent être évaluées avec prudence.</p>
+<p data-in>Il faut distinguer cinq niveaux : <b>influencer</b>, <b>moduler</b>, <b>rappeler</b>, <b>reconsolider</b> et <b>contrôler</b>. Les trois premiers sont documentés à des degrés variables ; les deux derniers restent, en l’état, hors de portée. Une réponse scientifique honnête est donc nuancée : on peut agir sur les souvenirs et, dans une certaine mesure, sur les rêves, sans en avoir la maîtrise complète.</p></div></div></div></section>
+</main>
+
+<div id="grain"></div>
+<div id="ui"><div id="bar"></div><nav id="dots" aria-label="Diapositives"></nav>
+<div id="hint">Défile, utilise les flèches ou clique ›</div>
+<div class="ui-foot"><span class="count" id="count">01 / 12</span>
+<div class="ctrls"><button class="btn" id="prev" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="btn" id="next" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const slides=$$('.slide'),N=slides.length,pad=n=>String(n).padStart(2,'0');
+const lightT=['t-cream','t-chalk'];
+let cur=-1,busy=false,lockUntil=0,hintGone=false;
+const dotsNav=$('#dots');
+slides.forEach((s,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',s.dataset.label);b.innerHTML='<span>'+s.dataset.label+'</span>';b.onclick=()=>go(i);dotsNav.appendChild(b)});
+const dotBtns=$$('button',dotsNav);
+if(!window.gsap){
+ const show=n=>{slides.forEach((s,i)=>s.style.display=i===n?'block':'none');cur=n;$('#count').textContent=pad(n+1)+' / '+pad(N)};
+ show(0);const nav=d=>show(Math.max(0,Math.min(N-1,cur+d)));
+ $('#next').onclick=()=>nav(1);$('#prev').onclick=()=>nav(-1);
+ addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown',' '].includes(e.key))nav(1);if(['ArrowLeft','ArrowUp'].includes(e.key))nav(-1)});return}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)gsap.globalTimeline.timeScale(6);
+$$('[data-split]').forEach(el=>{const t=el.textContent.trim();el.setAttribute('aria-label',t);el.textContent='';
+ t.split(' ').forEach((word,i,a)=>{const w=document.createElement('span');w.className='w';w.setAttribute('aria-hidden','true');
+  [...word].forEach(ch=>{const c=document.createElement('span');c.className='c';c.textContent=ch;w.appendChild(c)});
+  el.appendChild(w);if(i<a.length-1)el.appendChild(document.createTextNode(' '))})});
+/* neuron field */
+const cv=$('#field'),g=cv.getContext('2d');let W,H,D,dots=[],mouse={x:-9999,y:-9999},raf=0,running=false,field={appear:0};
+function build(){D=Math.min(devicePixelRatio||1,2);W=cv.width=innerWidth*D;H=cv.height=innerHeight*D;
+ const nar=innerWidth<860,ox=W*(nar?.5:.72),oy=H*(nar?.3:.42),R=Math.min(W,H)*(nar?.24:.3);
+ dots=Array.from({length:90},(_,i)=>{const a=Math.random()*6.283,r=Math.sqrt(Math.random())*R,hx=ox+Math.cos(a)*r,hy=oy+Math.sin(a)*r;
+  return{hx,hy,x:hx+(Math.random()-.5)*W*.5,y:hy+(Math.random()-.5)*H*.5,vx:0,vy:0,r:(2.5+Math.random()*5)*D,ph:Math.random()*6.28,d:i/90}})}
+addEventListener('pointermove',e=>{mouse.x=e.clientX*(D||1);mouse.y=e.clientY*(D||1)});
+const c01=v=>Math.max(0,Math.min(1,v));
+function tick(t){if(!running)return;raf=requestAnimationFrame(tick);g.clearRect(0,0,W,H);const k=field.appear;
+ dots.forEach(p=>{const tx=p.hx+Math.cos(t*.0006+p.ph)*10*D,ty=p.hy+Math.sin(t*.0008+p.ph)*10*D;p.vx+=(tx-p.x)*.012;p.vy+=(ty-p.y)*.012;
+  const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy),R=150*D;if(d<R&&d>0){const f=(1-d/R)*1.7;p.vx+=dx/d*f;p.vy+=dy/d*f}
+  p.vx*=.89;p.vy*=.89;p.x+=p.vx;p.y+=p.vy});
+ g.lineWidth=D;
+ for(let i=0;i<dots.length;i++)for(let j=i+1;j<dots.length;j++){const a=dots[i],b=dots[j],d=Math.hypot(a.x-b.x,a.y-b.y),m=105*D;
+  if(d<m){g.strokeStyle='rgba(143,211,255,'+((1-d/m)*.4*k)+')';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}
+ dots.forEach(p=>{const s=c01(k*1.6-p.d*.6);if(s<=0)return;g.fillStyle='rgba(255,210,150,.9)';g.beginPath();g.arc(p.x,p.y,p.r*s,0,6.283);g.fill()})}
+function startField(){build();field.appear=0;gsap.to(field,{appear:1,duration:3,ease:'power2.out',delay:.3});if(!running){running=true;raf=requestAnimationFrame(tick)}}
+function stopField(){running=false;cancelAnimationFrame(raf)}
+addEventListener('resize',()=>{if(running)build()});
+/* choreography */
+function prep(s){gsap.set($$('.c',s),{yPercent:125,rotate:8});gsap.set($$('[data-in]',s),{opacity:0,y:60,rotationX:-14});
+ gsap.set($$('[data-line]',s),{scaleX:0});gsap.set($$('[data-pop]',s),{scale:0});gsap.set($$('[data-ring]',s),{strokeDashoffset:19})}
+function enter(s,i){const tl=gsap.timeline({defaults:{ease:'power4.out'}});
+ tl.to($$('.c',s),{yPercent:0,rotate:0,duration:1.25,stagger:{each:.03,from:'start'}},0)
+  .to($$('[data-in]',s),{opacity:1,y:0,rotationX:0,transformPerspective:900,transformOrigin:'50% 100%',duration:1.3,stagger:.1},.25)
+  .to($$('[data-line]',s),{scaleX:1,duration:1.5,ease:'expo.out',stagger:.12},.3)
+  .to($$('[data-ring]',s),{strokeDashoffset:0,duration:1.8,ease:'power3.inOut'},.6);
+ const pops=$$('[data-pop]',s);if(pops.length)tl.to(pops,{scale:1,duration:1,ease:'back.out(2.2)',stagger:.16},.9);
+ if(i===0)startField()}
+function go(n){if(busy||n===cur||n<0||n>=N)return;busy=true;
+ const dir=cur<0?1:(n>cur?1:-1),out=slides[cur],inn=slides[n],prev=cur;cur=n;
+ const light=lightT.some(c=>inn.classList.contains(c));$('#ui').style.setProperty('--uifg',light?'#14231b':'#f3f1ea');
+ gsap.to('#bar',{scaleX:(n+1)/N,duration:1.2,ease:'expo.inOut'});
+ dotBtns.forEach((d,i)=>d.classList.toggle('on',i===n));
+ const c=$('#count');gsap.fromTo(c,{yPercent:dir*100,opacity:0},{yPercent:0,opacity:1,duration:.9,ease:'power4.out',onStart:()=>c.textContent=pad(n+1)+' / '+pad(N)});
+ prep(inn);
+ if(!out){gsap.set(inn,{display:'block',zIndex:2});enter(inn,n);busy=false;return}
+ const inner=$('.inner',inn);
+ gsap.set(inn,{display:'block',zIndex:2,clipPath:dir>0?'inset(100% 0% 0% 0%)':'inset(0% 0% 100% 0%)'});
+ gsap.set(out,{zIndex:1});gsap.set(inner,{yPercent:dir*16,scale:1.07});
+ const tl=gsap.timeline({onComplete(){out.style.display='none';gsap.set(out,{clearProps:'all'});gsap.set($('.inner',out),{clearProps:'all'});
+  gsap.set(inn,{clearProps:'clipPath'});if(prev===0)stopField();busy=false;lockUntil=performance.now()+250}});
+ tl.to(inn,{clipPath:'inset(0% 0% 0% 0%)',duration:1.25,ease:'expo.inOut'},0)
+  .to(inner,{yPercent:0,scale:1,duration:1.5,ease:'expo.inOut'},0)
+  .to(out,{transformPerspective:1400,scale:.88,rotationX:dir*-9,yPercent:dir*-14,filter:'brightness(.4)',duration:1.25,ease:'expo.inOut'},0)
+  .add(()=>enter(inn,n),.6);
+ if(!hintGone){hintGone=true;gsap.to('#hint',{opacity:0,y:10,duration:.6})}}
+const next=()=>go(cur+1),prevS=()=>go(cur-1);
+$('#next').onclick=next;$('#prev').onclick=prevS;
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&[' ','Enter'].includes(e.key))return;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();prevS()}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(N-1)});
+function canScroll(e,d){const sc=e.target.closest&&e.target.closest('.inner');
+ if(sc&&sc.scrollHeight>sc.clientHeight+4){const atEnd=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-2,atTop=sc.scrollTop<=0;return (d>0&&!atEnd)||(d<0&&!atTop)}return false}
+addEventListener('wheel',e=>{if(busy||performance.now()<lockUntil)return;if(canScroll(e,e.deltaY))return;
+ if(Math.abs(e.deltaY)>18){e.deltaY>0?next():prevS();lockUntil=performance.now()+1600}},{passive:true});
+let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
+addEventListener('touchend',e=>{if(ty===null)return;const d=ty-e.changedTouches[0].clientY;ty=null;if(canScroll(e,d))return;if(Math.abs(d)>50)d>0?next():prevS()},{passive:true});
+/* tilt + spotlight */
+$$('[data-tilt]').forEach(el=>{const rx=gsap.quickTo(el,'rotationX',{duration:.7,ease:'power3.out'}),ry=gsap.quickTo(el,'rotationY',{duration:.7,ease:'power3.out'});
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+  gsap.set(el,{transformPerspective:900});ry((px-.5)*12);rx(-(py-.5)*12);el.style.setProperty('--mx',px*100+'%');el.style.setProperty('--my',py*100+'%')});
+ el.addEventListener('pointerleave',()=>{rx(0);ry(0)})});
+gsap.from('#hint',{opacity:0,y:14,duration:1,delay:2.4,ease:'power3.out'});
+const boot=()=>go(0);
+if(document.fonts&&document.fonts.ready){Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))]).then(boot)}else boot();
+})();
+</script>
+</body>
+</html>
